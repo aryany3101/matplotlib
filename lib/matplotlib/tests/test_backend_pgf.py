@@ -163,9 +163,9 @@ def test_rcupdate():
                 'pgf.preamble': ('\\usepackage[utf8x]{inputenc}'
                                  '\\usepackage[T1]{fontenc}'
                                  '\\usepackage{sfmath}')}]
-    # Account for both Ghostscript and pdfTeX rendering differences.
+    # Account for differences in TeX and Ghostscript rendering.
     tol = [
-          0,
+          1.01,  # XeLaTeX with TeX Live 2026 differs by four pixels (#32505).
           (13.2 if _old_gs_version else 0) + (4.3 if _new_pdftex_version else 0)
           ]
     for i, rc_set in enumerate(rc_sets):
